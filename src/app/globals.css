@@ -19,6 +19,14 @@ body {
   font-family: var(--font-geist-sans), sans-serif;
 }
 
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #f8f7f4 inset !important;
+  -webkit-text-fill-color: #151515 !important;
+  caret-color: #151515;
+}
+
 ::selection {
   background: #d9f542;
   color: #151515;

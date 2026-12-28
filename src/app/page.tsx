@@ -80,12 +80,26 @@ function SpecItem({
   label: string;
   value: number | string;
 }) {
+  const isLanguage = label === "Language";
+
   return (
     <div className="min-w-0 border-t border-l border-[#E3E1DC] px-4 py-4 first:border-l [&:nth-child(2n)]:border-r sm:[&:nth-child(2n)]:border-r-0 sm:[&:nth-child(4n)]:border-r sm:px-5 sm:py-5">
-      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#73716C]">
+      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#68665F]">
         {index} / {label}
       </p>
-      <p className="mt-3 break-words font-mono text-xl font-medium tracking-[-0.04em] text-[#151515] sm:text-2xl">
+      <p
+        className={`mt-3 break-words font-mono font-medium leading-none tracking-[-0.05em] text-[#151515] ${
+          isLanguage
+            ? "flex items-center gap-2 text-base sm:text-lg"
+            : "text-2xl sm:text-[2rem]"
+        }`}
+      >
+        {isLanguage && value !== "Not specified" && (
+          <span
+            aria-hidden="true"
+            className="size-2 shrink-0 bg-[#D9F542]"
+          />
+        )}
         {typeof value === "number" ? numberFormatter.format(value) : value}
       </p>
     </div>
@@ -183,7 +197,7 @@ export default function Home() {
             RepoPeek
           </span>
         </Link>
-        <p className="font-mono text-[10px] tracking-[0.12em] text-[#73716C] sm:text-[11px]">
+        <p className="font-mono text-[10px] tracking-[0.12em] text-[#68665F] sm:text-[11px]">
           NEXT.JS <span className="px-1 text-[#151515]">/</span> GO
         </p>
       </header>
@@ -191,17 +205,19 @@ export default function Home() {
       <div className="mx-auto w-full max-w-[1080px]">
         <section className="grid gap-8 pt-16 sm:pt-24 lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:gap-16">
           <div>
-            <p className="mb-6 font-mono text-[10px] tracking-[0.16em] text-[#73716C] sm:text-[11px]">
+            <p className="mb-6 font-mono text-[10px] tracking-[0.16em] text-[#68665F] sm:text-[11px]">
               OPEN SOURCE, IN FOCUS
             </p>
-            <h1 className="text-[clamp(3.5rem,9vw,7.25rem)] font-semibold leading-[0.88] tracking-[-0.085em]">
+            <h1 className="text-[clamp(3.5rem,9vw,7.25rem)] font-semibold leading-[0.98] tracking-[-0.075em]">
               Every repo,
               <br />
-              <span className="bg-[#D9F542] px-[0.08em]">in focus.</span>
+              <span className="inline-block bg-[#D9F542] px-[0.09em] leading-[1.04]">
+                in focus.
+              </span>
             </h1>
           </div>
           <div className="max-w-[290px] pb-1 lg:justify-self-end">
-            <p className="mb-3 font-mono text-[10px] tracking-[0.14em] text-[#73716C]">
+            <p className="mb-3 font-mono text-[10px] tracking-[0.14em] text-[#68665F]">
               01 / A QUICK READ
             </p>
             <p className="text-sm leading-6 text-[#55534F] sm:text-[15px]">
@@ -214,22 +230,22 @@ export default function Home() {
         <section className="mt-14 border-t border-[#E3E1DC] pt-5 sm:mt-[72px]">
           <div className="mb-3 flex items-center justify-between">
             <label
-              className="font-mono text-[10px] tracking-[0.14em] text-[#73716C] sm:text-[11px]"
+              className="font-mono text-[10px] tracking-[0.14em] text-[#68665F] sm:text-[11px]"
               htmlFor="repository-url"
             >
               02 / REPOSITORY URL
             </label>
-            <span className="font-mono text-[10px] text-[#A19E97]">
+            <span className="font-mono text-[10px] text-[#77756F]">
               GITHUB
             </span>
           </div>
           <form
-            className="flex flex-col gap-2 border border-[#151515] p-2 transition-colors duration-200 focus-within:border-[#73716C] sm:flex-row sm:items-stretch sm:gap-0 sm:p-1.5"
+            className="flex flex-col gap-2 border border-[#151515] p-2 transition-colors duration-200 focus-within:outline focus-within:outline-1 focus-within:outline-offset-2 focus-within:outline-[#D9F542] sm:flex-row sm:items-stretch sm:gap-0 sm:p-1.5"
             onSubmit={handleSubmit}
           >
             <input
-              autoComplete="url"
-              className="h-12 min-w-0 flex-1 bg-transparent px-3 font-mono text-[13px] text-[#151515] outline-none placeholder:text-[#A19E97] focus-visible:outline-none sm:h-[54px] sm:px-4 sm:text-sm"
+              autoComplete="off"
+              className="h-12 min-w-0 flex-1 bg-[#F8F7F4] px-3 font-mono text-[13px] text-[#151515] outline-none placeholder:text-[#77756F] focus-visible:outline-none sm:h-[54px] sm:px-4 sm:text-sm"
               id="repository-url"
               onChange={(event) => setUrl(event.target.value)}
               placeholder="https://github.com/owner/repository"
@@ -237,7 +253,7 @@ export default function Home() {
               value={url}
             />
             <button
-              className="flex h-12 items-center justify-center gap-5 bg-[#151515] px-5 text-[13px] font-medium text-[#F8F7F4] transition-colors duration-200 hover:bg-[#34342F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#151515] disabled:cursor-not-allowed disabled:bg-[#73716C] sm:h-[54px] sm:min-w-[180px] sm:px-6"
+              className="flex h-12 items-center justify-center gap-5 bg-[#151515] px-5 text-[13px] font-medium text-[#F8F7F4] transition-colors duration-200 hover:bg-[#34342F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#151515] disabled:cursor-not-allowed disabled:bg-[#55534F] sm:h-[54px] sm:min-w-[180px] sm:px-6"
               disabled={isLoading || !url.trim()}
               type="submit"
             >
@@ -260,7 +276,7 @@ export default function Home() {
             </button>
           </form>
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="mr-1 font-mono text-[10px] tracking-[0.12em] text-[#73716C]">
+            <span className="mr-1 font-mono text-[10px] tracking-[0.12em] text-[#68665F]">
               EXAMPLES
             </span>
             {examples.map((example) => (
@@ -279,10 +295,10 @@ export default function Home() {
 
         <section aria-live="polite" className="mt-16 pb-16 sm:mt-20">
           <div className="flex items-center justify-between border-b border-[#151515] pb-3">
-            <h2 className="font-mono text-[10px] tracking-[0.14em] text-[#73716C] sm:text-[11px]">
+            <h2 className="font-mono text-[10px] tracking-[0.14em] text-[#68665F] sm:text-[11px]">
               03 / REPOSITORY SPECIFICATION
             </h2>
-            <span className="font-mono text-[10px] tracking-[0.12em] text-[#73716C]">
+            <span className="font-mono text-[10px] tracking-[0.12em] text-[#68665F]">
               {error
                 ? "ERROR"
                 : isLoading
@@ -309,7 +325,7 @@ export default function Home() {
                 aria-hidden="true"
                 className="size-2 bg-[#D9F542]"
               />
-              <p className="font-mono text-xs text-[#73716C]">
+              <p className="font-mono text-xs text-[#68665F]">
                 Fetching repository details…
               </p>
             </div>
@@ -318,17 +334,30 @@ export default function Home() {
               <div className="grid gap-5 border-b border-[#E3E1DC] py-6 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-8">
                 <div className="min-w-0">
                   <a
-                    className="font-mono text-[11px] text-[#73716C] underline decoration-[#E3E1DC] underline-offset-4 transition-colors duration-200 hover:text-[#151515] hover:decoration-[#151515]"
+                    className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#68665F] underline decoration-[#E3E1DC] underline-offset-4 transition-colors duration-200 hover:text-[#151515] hover:decoration-[#151515]"
                     href={submittedUrl}
                     rel="noreferrer"
                     target="_blank"
                   >
                     github.com/{repositoryPath}
+                    <svg
+                      aria-hidden="true"
+                      className="size-3"
+                      fill="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="M5 11 11 5M5.5 5H11v5.5"
+                        stroke="currentColor"
+                        strokeLinecap="square"
+                        strokeWidth="1.25"
+                      />
+                    </svg>
                   </a>
                   <h3 className="mt-3 break-words text-2xl font-semibold tracking-[-0.055em] sm:text-3xl">
                     {repository.name}
                   </h3>
-                  <p className="mt-2 max-w-[640px] text-sm leading-6 text-[#73716C]">
+                  <p className="mt-2 max-w-[640px] text-sm leading-6 text-[#68665F]">
                     {repository.description?.trim() ||
                       "No description provided for this repository."}
                   </p>
@@ -341,7 +370,7 @@ export default function Home() {
               </div>
             </article>
           ) : (
-            <p className="border-b border-[#E3E1DC] py-6 text-sm text-[#73716C]">
+            <p className="border-b border-[#E3E1DC] py-6 text-sm text-[#68665F]">
               Paste a GitHub repository URL above to generate a snapshot.
             </p>
           )}
