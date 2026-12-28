@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  experimental: {
+    goRoutes: true,
+  }
 };
 
 export default nextConfig;
