@@ -19,12 +19,77 @@ body {
   font-family: var(--font-geist-sans), sans-serif;
 }
 
+.repopeek-grid {
+  background-image: linear-gradient(
+    to right,
+    transparent calc(50% - 0.5px),
+    rgb(227 225 220 / 0.65) calc(50% - 0.5px) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .repopeek-grid {
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0 calc(25% - 0.5px),
+      rgb(227 225 220 / 0.65) calc(25% - 0.5px) calc(25% + 0.5px),
+      transparent calc(25% + 0.5px) 25%
+    );
+  }
+}
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px #f8f7f4 inset !important;
   -webkit-text-fill-color: #151515 !important;
   caret-color: #151515;
+}
+
+@keyframes repopeek-loading {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scaleX(0.35);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.repopeek-loading-marker {
+  width: 28px;
+  height: 2px;
+  background: #d9f542;
+  transform-origin: left center;
+  animation: repopeek-loading 1.2s ease-in-out infinite;
+}
+
+@keyframes repopeek-result-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.repopeek-result {
+  animation: repopeek-result-enter 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repopeek-loading-marker,
+  .repopeek-result {
+    animation: none;
+  }
 }
 
 ::selection {
